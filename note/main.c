@@ -8,15 +8,24 @@ static void activate(GtkApplication *app) {
     GtkWidget *menu_bar_box;
     GtkWidget *menu_bar;
     GtkWidget *file_item;
+    GtkWidget *file_menu;
 
     window = gtk_application_window_new(app); // init app window
 
-    menu_bar = gtk_menu_bar_new();
-    file_item = gtk_menu_item_new_with_label("File");
+    menu_bar = gtk_menu_bar_new(); // Menu Bar
+    file_item = gtk_menu_item_new_with_label("File"); // File Item
 
-    menu_bar_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    file_menu = gtk_menu_new();
+
+    GtkWidget *new_item = gtk_menu_item_new_with_label("New");
+
+    gtk_menu_shell_append(GTK_MENU_SHELL(file_menu), new_item);
+
+    gtk_menu_item_set_submenu(GTK_MENU_ITEM(file_item), file_menu);
     
+    menu_bar_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu_bar), file_item); // append item to bar
+
     gtk_box_pack_start(GTK_BOX(menu_bar_box), menu_bar, FALSE, FALSE, 0); // append menu_bar to menu_bar_box 
     
     gtk_window_set_title(GTK_WINDOW(window), "Note");
